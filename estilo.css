@@ -22,9 +22,12 @@ em{font-style:italic;color:#e9c39a}
 /* abertura cinematográfica */
 .cine{height:420vh;position:relative}
 .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.cena{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 55%;transform-origin:65% 59%;will-change:transform,filter;filter:saturate(.8) contrast(1.08) brightness(.6)}
+.cena{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;will-change:transform,opacity;filter:saturate(.85) contrast(1.06) brightness(.8);opacity:0}
+.astro{position:absolute;right:8vw;top:50%;width:min(36vw,520px);aspect-ratio:372/469;transform:translateY(-50%);will-change:transform,opacity}
+.astro:before{content:'';position:absolute;inset:-25%;background:radial-gradient(circle at 50% 45%,rgba(224,165,107,.28),transparent 60%);z-index:-1}
+.astro img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(ellipse 52% 50% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 52% 50% at 50% 50%,#000 62%,transparent 100%)}
 .veu{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 55% 50%,transparent 35%,rgba(13,11,9,.85)),linear-gradient(0deg,var(--fundo) 0,transparent 30%)}
-.momento{position:absolute;left:clamp(20px,6vw,90px);bottom:clamp(70px,13vh,140px);max-width:620px;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;text-shadow:0 2px 24px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
+.momento{position:absolute;left:clamp(20px,6vw,90px);top:50%;margin-top:-90px;max-width:min(620px,48vw);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;text-shadow:0 2px 24px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
 .momento.on{opacity:1;transform:none}
 .momento h1{font-family:var(--titulo);font-weight:400;font-size:clamp(44px,7vw,92px);line-height:1;margin-top:14px;letter-spacing:-.015em}
 .momento h2{font-family:var(--titulo);font-weight:400;font-size:clamp(28px,3.6vw,48px);line-height:1.1;margin-top:14px}
@@ -94,4 +97,6 @@ footer{display:flex;justify-content:space-between;align-items:center;max-width:1
   .garantias{grid-template-columns:repeat(2,1fr);gap:18px}
   .ficha{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:86vh;grid-template-columns:1fr;transform:translateY(110%)}
   .ficha-foto{height:34vh}
+  .astro{left:50%;right:auto;top:120px;width:min(74vw,340px);transform:translateX(-50%)}
+  .momento{top:auto;margin-top:0;bottom:96px;max-width:none;right:20px}
 }

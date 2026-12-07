@@ -4,13 +4,16 @@ const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 $('#flutua').href=wa('Olá! Vim pelo site da TopShoes.');
 
 /* abertura: a câmera recua de um tênis até a parede inteira */
-const cine=$('#cine'),cena=$('#cena'),ms=[...document.querySelectorAll('.momento')],dica=$('.dica');
+const cine=$('#cine'),cena=$('#cena'),astro=$('#astro'),ms=[...document.querySelectorAll('.momento')],dica=$('.dica');
 function rolar(){
   const r=cine.getBoundingClientRect(),total=cine.offsetHeight-innerHeight;
   const p=Math.min(1,Math.max(0,-r.top/total));
   const e=1-Math.pow(1-p,2);
-  cena.style.transform=`scale(${3-2*e})`;
-  cena.style.filter=`saturate(.8) contrast(1.08) brightness(${.55+.25*e})`;
+  const a=Math.min(1,p/.45);           // o tênis sai de cena na primeira parte
+  astro.style.opacity=1-a;
+  astro.style.translate=`0 ${-a*60}px`;astro.style.scale=1-a*.25;
+  cena.style.opacity=Math.min(1,Math.max(0,(p-.15)/.4));
+  cena.style.transform=`scale(${1.25-.25*e})`;
   ms.forEach((m,i)=>m.classList.toggle('on',i===0?p<.3:i===1?p>=.3&&p<.62:p>=.62));
   dica.style.opacity=p>.05?0:1;
 }
