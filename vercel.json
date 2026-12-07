@@ -1,1 +1,11 @@
-{"headers":[{"source":"/assets/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}]}
+{
+  "cleanUrls": true,
+  "redirects": [
+    {"source":"/foto/:id","destination":"/?p=:id","permanent":false,
+     "missing":[{"type":"header","key":"user-agent","value":"(?i).*(whatsapp|facebookexternalhit|facebot|twitterbot|telegrambot|slackbot|discordbot|linkedinbot|bot|crawler|spider).*"}]}
+  ],
+  "headers":[
+    {"source":"/assets/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
+    {"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"X-Frame-Options","value":"SAMEORIGIN"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}
+  ]
+}

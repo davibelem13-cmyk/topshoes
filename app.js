@@ -40,7 +40,8 @@ $('#verFavs').addEventListener('click',()=>{cat='favs';document.querySelectorAll
 
 /* ficha */
 const nomesCat={casual:'Casual',social:'Social',esportivo:'Esportivo',botas:'Botas'};
-function linkCompra(){const p=atual;$('#comprar').href=wa(`Olá! Quero comprar o ${p.nome} (${real(p.preco)})${tam?`, tamanho ${tam}`:''}. Ainda tem?`)}
+const SITE='https://topshoes-omega.vercel.app';
+function linkCompra(){const p=atual;$('#comprar').href=wa(`Olá! Quero comprar este tênis:\n*${p.nome}*\nFoto: ${SITE}/foto/${p.id}\nPreço: ${real(p.preco)}${tam?`\nTamanho: ${tam}`:''}\n\nAinda tem?`)}
 function abrir(id){
   atual=PRODUTOS.find(p=>p.id===id);tam=null;const p=atual;
   $('#fFoto').src=`assets/p/${p.id}.webp`;$('#fFoto').alt=p.nome;
@@ -57,3 +58,5 @@ $('#tams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#comprar').addEventListener('click',e=>{if(!tam){e.preventDefault();$('#fTam').textContent='escolha o seu número';$('#tams').animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:250})}});
 $('#fFav').onclick=()=>{const id=atual.id;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];salvar();abrir(id);montar()};
 salvar();montar();
+const pIni=new URLSearchParams(location.search).get('p');
+if(pIni&&PRODUTOS.some(x=>x.id===pIni)){$('#loja').scrollIntoView();setTimeout(()=>abrir(pIni),400)}
