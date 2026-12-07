@@ -26,7 +26,7 @@ const coracao='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-
 function montar(){
   const q=$('#busca').value.trim().toLowerCase();
   const lista=PRODUTOS.filter(p=>(cat==='todos'||(cat==='favs'?favs.includes(p.id):p.cat===cat))&&(!q||p.nome.toLowerCase().includes(q)));
-  $('#parede').innerHTML=lista.map((p,i)=>`<div class="cel" data-id="${p.id}" style="animation-delay:${i*30}ms"><img src="assets/p/${p.id}.webp" alt="${p.nome}" loading="lazy"><button class="cor${favs.includes(p.id)?' on':''}" data-fav="${p.id}" aria-label="Favoritar ${p.nome}">${coracao}</button><span class="etq">${real(p.preco)}</span></div>`).join('');
+  $('#parede').innerHTML=lista.map((p,i)=>`<div class="cel" data-id="${p.id}" style="animation-delay:${i*30}ms"><img src="assets/p/${p.id}.webp" alt="${p.nome}" loading="lazy"><span class="tabua"></span><button class="cor${favs.includes(p.id)?' on':''}" data-fav="${p.id}" aria-label="Favoritar ${p.nome}">${coracao}</button><span class="etq">${real(p.preco)}</span></div>`).join('');
   $('#vazio').hidden=lista.length>0;
 }
 $('#parede').addEventListener('click',e=>{
