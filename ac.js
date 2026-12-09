@@ -3,7 +3,7 @@ const real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const SITE='https://topshoes-omega.vercel.app';
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const TEMA=document.body.dataset.tema;
-const COR={esporte:'#0e0e0f',urbano:'#1230e6',diaadia:'#2d8fe0',couro:'#f5ede1',inicio:'#0c0b0a'};
+const COR={esporte:'#d4ff1e',urbano:'#1230e6',diaadia:'#2d8fe0',couro:'#f5ede1',inicio:'#0c0b0a'};
 const PAG={esporte:'esporte',urbano:'urbano',diaadia:'dia-a-dia',couro:'couro'};
 const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
