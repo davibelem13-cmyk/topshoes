@@ -86,5 +86,11 @@ if($('#ficha')){
   $('#comprar').addEventListener('click',e=>{if(!tam){e.preventDefault();$('#fTam').textContent='escolha o seu número';$('#tams').animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:250})}});
 }
 salvar();montar();
+/* início: mais procurados levam à página do tipo, já com a ficha aberta */
+const dest=$('#destaques');
+if(dest){
+  const TAG={esporte:['Esporte','#d4ff1e','#0e0e0f'],urbano:['Urbano','#1230e6','#fff'],diaadia:['Dia a dia','#f2b51d','#0f3b34'],couro:['Couro','#2b1810','#f5ede1']};
+  dest.innerHTML=PRODUTOS.slice(0,8).map(p=>{const t=TAG[p.cat];return `<a class="card" data-ir="${p.cat}" href="${PAG[p.cat]}?p=${p.id}"><span class="tag" style="--tc:${t[1]};--tt:${t[2]}">${t[0]}</span><div class="img"><img src="assets/p/${p.id}.webp" alt="${p.nome}" loading="lazy"></div><div class="info"><h3>${p.nome}</h3><strong>${real(p.preco)}</strong></div></a>`}).join('');
+}
 const pIni=new URLSearchParams(location.search).get('p');
 if(pIni&&TEMA!=='inicio')setTimeout(()=>abrir(pIni),500);

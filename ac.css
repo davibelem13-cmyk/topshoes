@@ -95,25 +95,36 @@ img{display:block;max-width:100%}
 [data-tema=couro] .card{background:none;text-align:center}[data-tema=couro] .card strong{font-weight:400}
 
 /* início */
-.abre{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:60px 20px}
-.abre .astro{position:absolute;left:50%;top:46%;width:min(46vw,420px);aspect-ratio:372/469;transform:translate(-50%,-50%);opacity:.55}
-.abre .astro img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(ellipse 52% 50% at 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 52% 50% at 50% 50%,#000 55%,transparent 100%)}
-.abre:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(224,165,107,.22),transparent 55%)}
-.abre .txt{position:relative;z-index:2;text-shadow:0 2px 30px rgba(0,0,0,.8)}
-.abre .kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--acento)}
-.abre h1{font-family:var(--titulo);font-weight:400;font-size:clamp(48px,8vw,110px);line-height:1;margin-top:16px}
-.abre h1 em{font-style:italic;color:#e9c39a}
-.abre p{margin:18px auto 0;max-width:460px;color:#cfc6bb;line-height:1.5}
-.portas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 clamp(16px,4vw,48px) 60px;max-width:1320px;margin:-80px auto 0;position:relative;z-index:3}
-.porta{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:.78;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;isolation:isolate}
-.porta .bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2;transition:transform .6s}
-.porta:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 35%,rgba(0,0,0,.82))}
-.porta:hover .bg{transform:scale(1.06)}
-.porta .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px;background:var(--c);color:var(--t)}
-.porta .ico svg{width:28px;height:28px}
-.porta b{font-size:24px;font-weight:700}
-.porta span{font-size:13px;opacity:.85;margin-top:4px}
-.p-esporte{--c:#d4ff1e;--t:#0e0e0f}.p-urbano{--c:#1230e6;--t:#fff}.p-diaadia{--c:#f2b51d;--t:#0f3b34}.p-couro{--c:#f5ede1;--t:#2b1810}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* início: os quatro estilos da loja lado a lado */
+[data-tema=inicio]{--fundo:#f4f2ee;--texto:#111;--suave:#5f5c57;--acento:#111;--tinta:#fff;--linha:rgba(0,0,0,.12);--titulo:'Inter Tight',sans-serif}
+[data-tema=inicio] .marca b{text-transform:uppercase;font-weight:800;font-size:24px}
+.vitrines{display:flex;height:calc(100svh - 64px);min-height:560px;max-height:900px}
+.vt{position:relative;flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px;color:var(--t);background:var(--c);isolation:isolate;transition:flex .7s cubic-bezier(.2,.8,.2,1);animation:sobe .9s cubic-bezier(.2,.8,.2,1) both}
+.vt:nth-child(2){animation-delay:.08s}.vt:nth-child(3){animation-delay:.16s}.vt:nth-child(4){animation-delay:.24s}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}}
+.vt .bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2;transition:transform .8s,opacity .5s;opacity:.92}
+.vt:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,var(--sombra) 92%)}
+.vt:hover,.vt:focus-visible{flex:1.9}
+.vt:hover .bg{transform:scale(1.05)}
+.vt .ico{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:var(--ta);margin-bottom:14px}
+.vt .ico svg{width:28px;height:28px}
+.vt h2{font-family:var(--f);font-size:clamp(32px,3.3vw,54px);line-height:.95}
+.vt p{font-size:14px;margin-top:8px;opacity:.9;max-width:260px}
+.vt .ir{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:700;font-size:14px;padding:10px 16px;background:var(--a);color:var(--ta);border-radius:var(--r);align-self:flex-start}
+.vt .ir svg{width:16px;height:16px}
+.v-esporte{--c:#0e0e0f;--t:#fff;--a:#d4ff1e;--ta:#0e0e0f;--sombra:rgba(0,0,0,.92);--f:'Barlow Condensed',sans-serif;--r:4px}
+.v-esporte h2{font-style:italic;font-weight:800;text-transform:uppercase}.v-esporte h2 em{color:#d4ff1e;font-style:italic}
+.v-urbano{--c:#1230e6;--t:#fff;--a:#fff;--ta:#1230e6;--sombra:rgba(18,48,230,.95);--f:'Anton',sans-serif;--r:0}
+.v-diaadia{--c:#2d8fe0;--t:#fff;--a:#f2b51d;--ta:#0f3b34;--sombra:rgba(15,59,52,.85);--f:'Outfit',sans-serif;--r:12px}
+.v-diaadia h2{font-weight:800}
+.v-couro{--c:#f5ede1;--t:#2b1810;--a:#2b1810;--ta:#f5ede1;--sombra:rgba(245,237,225,.97);--f:'Fraunces',serif;--r:0}
+.v-couro h2{font-style:italic;font-weight:400}
+.faixa{display:flex;justify-content:center;gap:clamp(16px,4vw,60px);flex-wrap:wrap;padding:18px 16px;background:#111;color:#f4f2ee;font-size:14px;font-weight:600}
+.faixa span{display:flex;align-items:center;gap:8px}.faixa svg{width:18px;height:18px}
+[data-tema=inicio] .secao h2{font-weight:800}
+[data-tema=inicio] .card{background:#fff}
+.card .tag{position:absolute;left:10px;top:12px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--tc);color:var(--tt)}
 
 /* ficha */
 .fundo-ficha{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5)}
@@ -149,8 +160,14 @@ footer{padding:28px clamp(16px,4vw,48px) 90px;border-top:1px solid var(--linha);
   [data-tema=esporte] .heroi:after{background:linear-gradient(transparent 120px,var(--fundo) 300px)}
   [data-tema=urbano] .heroi .txt{clip-path:none}
   [data-tema=couro] .heroi .txt{grid-column:1}[data-tema=couro] .heroi .linho{display:none}
-  .portas{grid-template-columns:repeat(2,1fr);margin-top:-40px}
-  .abre .astro{width:70vw;opacity:.75;top:38%}
+  .vitrines{flex-direction:column;height:auto;max-height:none}
+  .vt{min-height:23svh;padding:18px 18px;flex-direction:row;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .vt:hover{flex:1}
+  .vt .ico{width:46px;height:46px;margin:0}
+  .vt h2{font-size:38px}
+  .vt p{display:none}
+  .vt .ir{margin:0 0 0 auto;padding:9px 12px}
+  .faixa{justify-content:flex-start;gap:10px 18px;font-size:13px}
   .grade{grid-template-columns:repeat(2,1fr);gap:10px}
   .card .info{padding:10px 12px 12px}.card h3{font-size:13.5px}.card strong{font-size:16px}
   .numeros b{flex-basis:100%}
