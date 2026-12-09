@@ -1,0 +1,90 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const SITE='https://topshoes-omega.vercel.app';
+const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+const TEMA=document.body.dataset.tema;
+const COR={esporte:'#0e0e0f',urbano:'#1230e6',diaadia:'#2d8fe0',couro:'#f5ede1',inicio:'#0c0b0a'};
+const PAG={esporte:'esporte',urbano:'urbano',diaadia:'dia-a-dia',couro:'couro'};
+const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* transição: a cor do destino cobre a tela a partir do toque, troca a página e abre */
+const cortina=document.createElement('div');
+cortina.className='cortina sai';cortina.style.setProperty('--cor',COR[TEMA]);document.body.append(cortina);
+requestAnimationFrame(()=>requestAnimationFrame(()=>cortina.classList.add('abre-tela')));
+addEventListener('pageshow',e=>{if(e.persisted)cortina.className='cortina'});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-ir]');
+  if(!a||e.metaKey||e.ctrlKey)return;
+  e.preventDefault();
+  const r=a.getBoundingClientRect();
+  cortina.className='cortina';
+  cortina.style.setProperty('--cor',COR[a.dataset.ir]);
+  cortina.style.setProperty('--x',(r.left+r.width/2)+'px');
+  cortina.style.setProperty('--y',(r.top+r.height/2)+'px');
+  requestAnimationFrame(()=>cortina.classList.add('cobre'));
+  setTimeout(()=>{location.href=a.href},reduzir?150:520);
+});
+/* pré-carrega a página do tipo quando o dedo/mouse chega perto */
+document.addEventListener('pointerover',e=>{
+  const a=e.target.closest('a[data-ir]');
+  if(a&&!a.dataset.pre){a.dataset.pre='1';const l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.append(l)}
+});
+
+const zap=$('#flutua');if(zap)zap.href=wa('Olá! Vim pelo site da Antônio Carlos Variedades.');
+
+/* início: ?p=ID (link do WhatsApp) leva à página do tipo */
+if(TEMA==='inicio'){
+  const id=new URLSearchParams(location.search).get('p');
+  const p=PRODUTOS.find(x=>x.id===id);
+  if(p)location.replace(`${PAG[p.cat]}?p=${id}`);
+}
+
+/* vitrine do tipo */
+let favs=JSON.parse(localStorage.getItem('ac-favs')||'[]'),num=null,atual=null,tam=null;
+function salvar(){localStorage.setItem('ac-favs',JSON.stringify(favs));const n=$('#nFavs');if(n)n.textContent=favs.length}
+const coracao='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+function montar(){
+  const g=$('#grade');if(!g)return;
+  if(!PRODUTOS.some(p=>p.cat===TEMA)){
+    const tipo=document.title.split('·')[0].trim();
+    g.outerHTML=`<div class="breve"><h3>Chegando em breve</h3><p>Estamos preparando esta seção. Quer saber o que já tem na loja? Fale com a gente no WhatsApp.</p><a class="cta" href="${wa('Olá! Quero saber o que chegou de '+tipo+'.')}" target="_blank" rel="noopener">Perguntar no WhatsApp</a></div>`;
+    const n=$('.numeros');if(n)n.hidden=true;
+    return;
+  }
+  const lista=PRODUTOS.filter(p=>p.cat===TEMA&&(!num||p.tams.includes(num)));
+  g.innerHTML=lista.map((p,i)=>`<article class="card" data-id="${p.id}"><button class="cor${favs.includes(p.id)?' on':''}" data-fav="${p.id}" aria-label="Favoritar ${p.nome}">${coracao}</button><div class="img"><img src="assets/p/${p.id}.webp" alt="${p.nome}" loading="${i<4?'eager':'lazy'}"></div><div class="info"><h3>${p.nome}</h3><strong>${real(p.preco)}</strong></div></article>`).join('')||'<p class="vazio">Nenhum modelo neste número por enquanto.</p>';
+}
+const grade=$('#grade');
+if(grade)grade.addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]');
+  if(f){const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];salvar();f.classList.toggle('on');return}
+  const c=e.target.closest('.card');if(c)abrir(c.dataset.id);
+});
+const nums=$('.numeros');
+if(nums)nums.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const n=+b.textContent;num=num===n?null:n;
+  $$('.numeros button').forEach(x=>x.classList.toggle('on',+x.textContent===num));montar();
+});
+
+/* ficha e pedido pelo WhatsApp */
+function link(){const p=atual;$('#comprar').href=wa(`Olá! Quero comprar este calçado:\n*${p.nome}*\nFoto: ${SITE}/foto/${p.id}\nPreço: ${real(p.preco)}${tam?`\nTamanho: ${tam}`:''}\n\nAinda tem?`)}
+function abrir(id){
+  atual=PRODUTOS.find(p=>p.id===id);if(!atual)return;
+  const p=atual;tam=num&&p.tams.includes(num)?num:null;
+  $('#fFoto').src=`assets/p/${p.id}.webp`;$('#fFoto').alt=p.nome;$('#fNome').textContent=p.nome;
+  $('#fPreco').textContent=real(p.preco);$('#fParc').textContent=`ou 6x de ${real(p.preco/6)} sem juros`;
+  $('#fTam').textContent=tam||'escolha';
+  $('#tams').innerHTML=p.tams.map(t=>`<button class="${t===tam?'on':''}">${t}</button>`).join('');
+  link();$('#ficha').classList.add('on');$('#fundoFicha').hidden=false;
+}
+function fechar(){const f=$('#ficha');if(f)f.classList.remove('on');const b=$('#fundoFicha');if(b)b.hidden=true}
+if($('#ficha')){
+  $('#fechar').addEventListener('click',fechar);$('#fundoFicha').addEventListener('click',fechar);
+  addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
+  $('#tams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tam=+b.textContent;$('#fTam').textContent=tam;$$('#tams button').forEach(x=>x.classList.toggle('on',x===b));link()});
+  $('#comprar').addEventListener('click',e=>{if(!tam){e.preventDefault();$('#fTam').textContent='escolha o seu número';$('#tams').animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:250})}});
+}
+salvar();montar();
+const pIni=new URLSearchParams(location.search).get('p');
+if(pIni&&TEMA!=='inicio')setTimeout(()=>abrir(pIni),500);

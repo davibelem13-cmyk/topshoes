@@ -1,74 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TopShoes · Calçados Masculinos</title>
-<meta name="description" content="Tênis, sapatos sociais e botas masculinas. Escolha na parede e compre pelo WhatsApp.">
-<meta property="og:title" content="TopShoes · Calçados Masculinos">
-<meta property="og:image" content="assets/parede.webp">
-<meta name="theme-color" content="#0d0b09">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antônio Carlos Variedades · Calçados masculinos</title><meta name="description" content="Tênis de esporte, urbanos, chinelos e calçados de couro. Escolha o seu estilo e peça pelo WhatsApp.">
+<meta property="og:title" content="Antônio Carlos Variedades · Calçados masculinos"><meta property="og:description" content="Tênis de esporte, urbanos, chinelos e calçados de couro. Escolha o seu estilo e peça pelo WhatsApp."><meta name="theme-color" content="#0c0b0a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero.webp">
-<link rel="stylesheet" href="estilo.css">
-</head>
-<body>
-<header class="topo">
-  <a class="marca" href="#"><b>Top<i>Shoes</i></b><small>CALÇADOS MASCULINOS</small></a>
-  <label class="busca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="busca" type="search" placeholder="Buscar tênis, sapato, bota…"></label>
-  <a class="fav-topo" href="#loja" id="verFavs" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span id="nFavs">0</span></a>
-</header>
-
-<!-- Abertura cinematográfica: a câmera recua de um tênis até a parede inteira -->
-<section class="cine" id="cine">
-  <div class="palco">
-    <img class="cena" id="cena" src="assets/parede-2x.webp" alt="Parede de calçados masculinos da TopShoes iluminada">
-    <div class="veu"></div>
-    <div class="astro" id="astro"><img src="assets/hero.webp" alt="Tênis casual de couro preto com sola branca"></div>
-    <div class="momento m1"><span class="kicker">TopShoes · Calçados masculinos</span><h1>Couro de verdade.<br><em>Passo firme.</em></h1></div>
-    <div class="momento m2"><span class="kicker">01 · A parede</span><h2>Tênis, sociais e botas escolhidos um a um, com acabamento que dura.</h2></div>
-    <div class="momento m3"><span class="kicker">02 · Como comprar</span><h2>Escolha na parede, diga o seu número e finalize pelo WhatsApp.</h2><a class="btn wa" href="#loja">Ver a parede de sapatos</a></div>
-    <div class="dica">Role para ver<i></i></div>
-  </div>
-</section>
-
-<!-- Parede de sapatos -->
-<section class="loja" id="loja">
-  <div class="cats" id="cats">
-    <button class="on" data-c="todos">Todos</button><button data-c="casual">Casual</button><button data-c="esportivo">Esportivo</button><button data-c="favs">Favoritos</button>
-  </div>
-  <div class="parede" id="parede"></div>
-  <p class="vazio" id="vazio" hidden>Nenhum modelo encontrado.</p>
-</section>
-
-<section class="garantias">
-  <div><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7M6 19a1.5 1.5 0 1 0 0-.1M17 19a1.5 1.5 0 1 0 0-.1"/></svg>Entrega para todo o Brasil</div>
-  <div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Parcele em até 6x</div>
-  <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Compra segura</div>
-  <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg>Troca fácil</div>
-</section>
-
-<footer><b>Top<i>Shoes</i></b><span>Calçados masculinos · 2026</span></footer>
-
-<!-- Ficha do produto -->
-<div class="fundo-ficha" id="fundoFicha" hidden></div>
-<aside class="ficha" id="ficha" aria-hidden="true">
-  <button class="fechar" id="fechar" aria-label="Fechar">✕</button>
-  <div class="ficha-foto"><img id="fFoto" alt=""></div>
-  <div class="ficha-info">
-    <span class="kicker" id="fCat"></span>
-    <h3 id="fNome"></h3>
-    <div class="preco"><strong id="fPreco"></strong><span id="fParc"></span></div>
-    <div class="lab">Tamanho: <b id="fTam">escolha</b></div>
-    <div class="tams" id="tams"></div>
-    <div class="estoque">✓ Em estoque</div>
-    <div class="acoes"><a class="btn wa" id="comprar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Comprar pelo WhatsApp</a><button class="btn fav" id="fFav">♡ Favoritar</button></div>
-  </div>
-</aside>
-
-<a class="flutua" id="flutua" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
-<script src="produtos.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.webp"><link rel="stylesheet" href="ac.css"></head>
+<body data-tema="inicio">
+<header class="topo"><a class="marca" data-ir="inicio" href="./"><b>Antônio Carlos</b><small>VARIEDADES</small></a><nav class="tipos"><a data-ir="esporte" href="esporte" class="" aria-label="Esporte"><svg viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="2"/><path d="M9 21l2.5-6 3 2.5V22M6 11l3-3.5 4 1 2.5 3.5 3 1M11.5 15 9.5 9"/></svg><span>Esporte</span></a><a data-ir="urbano" href="urbano" class="" aria-label="Urbano"><svg viewBox="0 0 24 24"><path d="M2 16.5V13l4-1 3-4 3 3 3 .5 5 1.5a2 2 0 0 1 2 2v1.5zM2 16.5V19h20v-2.5M8 11l1.5 1.5M10.5 9.5 12 11"/></svg><span>Urbano</span></a><a data-ir="diaadia" href="dia-a-dia" class="" aria-label="Dia a dia"><svg viewBox="0 0 24 24"><path d="M12 2.5c3.5 0 5 3 5 7 0 5-1.5 12-5 12s-5-7-5-12c0-4 1.5-7 5-7z"/><path d="M12 7.5 8 12M12 7.5l4 4.5"/></svg><span>Dia a dia</span></a><a data-ir="couro" href="couro" class="" aria-label="Couro"><svg viewBox="0 0 24 24"><path d="M2 16v-3c3 0 5-.5 7-2l4 1c2 .4 4.5 1 7 1.5a2 2 0 0 1 2 2V17H4a2 2 0 0 1-2-1zM2 17v2h20v-2M9 11l1.5 2.5h4"/></svg><span>Couro</span></a></nav><a class="fav-topo" href="#" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span id="nFavs">0</span></a></header>
+<section class="abre"><div class="astro"><img src="assets/hero.webp" alt=""></div><div class="txt"><div class="kicker">Calçados masculinos</div><h1>Um par para<br><em>cada passo.</em></h1><p>Escolha o seu estilo. Cada tipo tem a sua vitrine, com o seu número e o pedido direto no WhatsApp.</p></div></section>
+<nav class="portas" aria-label="Tipos de calçado"><a class="porta p-esporte" data-ir="esporte" href="esporte"><div class="bg" style="background-image:url(assets/ac/tile-esporte.webp)"></div><div class="ico"><svg viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="2"/><path d="M9 21l2.5-6 3 2.5V22M6 11l3-3.5 4 1 2.5 3.5 3 1M11.5 15 9.5 9"/></svg></div><b>Esporte</b><span>Corrida, treino e academia</span></a><a class="porta p-urbano" data-ir="urbano" href="urbano"><div class="bg" style="background-image:url(assets/ac/tile-urbano.webp)"></div><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 16.5V13l4-1 3-4 3 3 3 .5 5 1.5a2 2 0 0 1 2 2v1.5zM2 16.5V19h20v-2.5M8 11l1.5 1.5M10.5 9.5 12 11"/></svg></div><b>Urbano</b><span>Tênis para a rua</span></a><a class="porta p-diaadia" data-ir="diaadia" href="dia-a-dia"><div class="bg" style="background-image:url(assets/ac/tile-diaadia.webp)"></div><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.5c3.5 0 5 3 5 7 0 5-1.5 12-5 12s-5-7-5-12c0-4 1.5-7 5-7z"/><path d="M12 7.5 8 12M12 7.5l4 4.5"/></svg></div><b>Dia a dia</b><span>Chinelos e conforto</span></a><a class="porta p-couro" data-ir="couro" href="couro"><div class="bg" style="background-image:url(assets/ac/tile-couro.webp)"></div><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 16v-3c3 0 5-.5 7-2l4 1c2 .4 4.5 1 7 1.5a2 2 0 0 1 2 2V17H4a2 2 0 0 1-2-1zM2 17v2h20v-2M9 11l1.5 2.5h4"/></svg></div><b>Couro</b><span>Mocassim, sapato e bota</span></a></nav>
+<footer><span>Antônio Carlos Variedades · Calçados masculinos</span><span>Pedidos pelo WhatsApp</span></footer>
+<a class="flutua" id="flutua" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<script src="produtos.js"></script><script src="ac.js"></script>
+</body></html>
