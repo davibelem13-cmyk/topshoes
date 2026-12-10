@@ -38,16 +38,22 @@ document.addEventListener('click',e=>{
   cortina.style.setProperty('--y',(r.top+r.height/2)+'px');
   sessionStorage.setItem('ac-trans','1');
   requestAnimationFrame(()=>cortina.classList.add('cobre'));
-  setTimeout(()=>{location.href=a.href},reduzir?150:700);
+  setTimeout(()=>{location.href=a.href},reduzir?120:430);
 });
 /* apresentação de entrada: uma vez por sessão; toque para pular */
 const intro=$('#intro');
 if(intro){
   if(sessionStorage.getItem('ac-intro')||reduzir||veioDe)intro.classList.add('pula');
   else{sessionStorage.setItem('ac-intro','1');document.documentElement.style.overflow='hidden';
-    const sai=()=>{intro.classList.add('vai');document.documentElement.style.overflow='';setTimeout(()=>intro.classList.add('pula'),850)};
-    const t=setTimeout(sai,2300);intro.addEventListener('click',()=>{clearTimeout(t);sai()},{once:true});}
+    const sai=()=>{intro.classList.add('vai');document.documentElement.style.overflow='';setTimeout(()=>intro.classList.add('pula'),700)};
+    const t=setTimeout(sai,2700);intro.addEventListener('click',()=>{clearTimeout(t);sai()},{once:true});}
 }
+/* pré-carrega páginas, fotos do topo e imagens da transição quando o site fica livre */
+const HEROI={esporte:['assets/ac/hero-esporte.webp'],urbano:['assets/ac/hero-urbano.webp'],diaadia:['assets/ac/hero-diaadia.webp'],couro:['assets/ac/hero-couro.webp','assets/ac/couro-linho.webp'],roupas:['assets/ac/jeans-1.webp','assets/ac/jeans-2.webp','assets/ac/jeans-3.webp']};
+addEventListener('load',()=>{(window.requestIdleCallback||(f=>setTimeout(f,600)))(()=>{
+  Object.values(CENA).forEach(c=>{if(c[0])new Image().src=c[0]});
+  Object.keys(PAG).filter(t=>t!==TEMA).forEach(t=>{const l=document.createElement('link');l.rel='prefetch';l.href=PAG[t];document.head.append(l);HEROI[t].forEach(u=>new Image().src=u)});
+})});
 /* pré-carrega a página do tipo quando o dedo/mouse chega perto */
 document.addEventListener('pointerover',e=>{
   const a=e.target.closest('a[data-ir]');
