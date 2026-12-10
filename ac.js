@@ -3,8 +3,8 @@ const real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const SITE='https://topshoes-omega.vercel.app';
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const TEMA=document.body.dataset.tema;
-const COR={esporte:'#d4ff1e',urbano:'#1230e6',diaadia:'#2d8fe0',couro:'#f5ede1',inicio:'#0f0f10'};
-const PAG={esporte:'esporte',urbano:'urbano',diaadia:'dia-a-dia',couro:'couro'};
+const COR={esporte:'#d4ff1e',urbano:'#1230e6',diaadia:'#2d8fe0',couro:'#f5ede1',roupas:'#b5532f',inicio:'#0f0f10'};
+const PAG={esporte:'esporte',urbano:'urbano',diaadia:'dia-a-dia',couro:'couro',roupas:'roupas'};
 const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* transição: a cor e a foto do destino cobrem a tela a partir do toque, troca a página e abre */
@@ -13,6 +13,7 @@ const CENA={
   urbano:['assets/p/u1.webp','Urbano','#fff',"'Anton',sans-serif"],
   diaadia:['assets/p/d2.webp','Dia a dia','#fff',"'Outfit',sans-serif"],
   couro:['assets/p/c1.webp','Couro','#2b1810',"'Fraunces',serif"],
+  roupas:['assets/ac/camisa.webp','Roupas','#fff',"'Space Grotesk',sans-serif"],
   inicio:['','Antônio Carlos','#f4f2ee',"'Inter Tight',sans-serif"]};
 const cortina=document.createElement('div');
 cortina.innerHTML='<img alt=""><b></b>';
@@ -86,8 +87,8 @@ if(grade)grade.addEventListener('click',e=>{
 const nums=$('.numeros');
 if(nums)nums.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  const n=+b.textContent;num=num===n?null:n;
-  $$('.numeros button').forEach(x=>x.classList.toggle('on',+x.textContent===num));montar();
+  const v=b.textContent,n=isNaN(+v)?v:+v;num=num===n?null:n;
+  $$('.numeros button').forEach(x=>x.classList.toggle('on',String(x.textContent)===String(num)));montar();
 });
 
 /* ficha e pedido pelo WhatsApp */
@@ -112,8 +113,8 @@ salvar();montar();
 /* início: mais procurados levam à página do tipo, já com a ficha aberta */
 const dest=$('#destaques');
 if(dest){
-  const TAG={esporte:['Esporte','#d4ff1e','#0e0e0f'],urbano:['Urbano','#1230e6','#fff'],diaadia:['Dia a dia','#f2b51d','#0f3b34'],couro:['Couro','#2b1810','#f5ede1']};
-  dest.innerHTML=['esporte','urbano','diaadia','couro'].flatMap(c=>PRODUTOS.filter(p=>p.cat==c).slice(0,2)).map(p=>{const t=TAG[p.cat];return `<a class="card" data-ir="${p.cat}" href="${PAG[p.cat]}?p=${p.id}"><span class="tag" style="--tc:${t[1]};--tt:${t[2]}">${t[0]}</span><div class="img"><img src="assets/p/${p.id}.webp" alt="${p.nome}" loading="lazy"></div><div class="info"><h3>${p.nome}</h3><strong>${real(p.preco)}</strong></div></a>`}).join('');
+  const TAG={esporte:['Esporte','#d4ff1e','#0e0e0f'],urbano:['Urbano','#1230e6','#fff'],diaadia:['Dia a dia','#f2b51d','#0f3b34'],couro:['Couro','#2b1810','#f5ede1'],roupas:['Roupas','#b5532f','#fff']};
+  dest.innerHTML=['esporte','urbano','diaadia','couro','roupas'].flatMap(c=>PRODUTOS.filter(p=>p.cat==c).slice(0,2)).map(p=>{const t=TAG[p.cat];return `<a class="card" data-ir="${p.cat}" href="${PAG[p.cat]}?p=${p.id}"><span class="tag" style="--tc:${t[1]};--tt:${t[2]}">${t[0]}</span><div class="img"><img src="assets/p/${p.id}.webp" alt="${p.nome}" loading="lazy"></div><div class="info"><h3>${p.nome}</h3><strong>${real(p.preco)}</strong></div></a>`}).join('');
 }
 const pIni=new URLSearchParams(location.search).get('p');
 if(pIni&&TEMA!=='inicio')setTimeout(()=>abrir(pIni),500);
