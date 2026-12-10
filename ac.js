@@ -3,7 +3,7 @@ const real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const SITE='https://topshoes-omega.vercel.app';
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const TEMA=document.body.dataset.tema;
-const COR={esporte:'#d4ff1e',urbano:'#1230e6',diaadia:'#2d8fe0',couro:'#f5ede1',roupas:'#7fb2dc',inicio:'#0f0f10'};
+const COR={esporte:'#d4ff1e',urbano:'#1230e6',diaadia:'#2d8fe0',couro:'#f5ede1',roupas:'#7fb2dc',inicio:'#070707'};
 const PAG={esporte:'esporte',urbano:'urbano',diaadia:'dia-a-dia',couro:'couro',roupas:'roupas'};
 const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -14,18 +14,22 @@ const CENA={
   diaadia:['assets/p/d2.webp','Dia a dia','#fff',"'Outfit',sans-serif"],
   couro:['assets/p/c1.webp','Couro','#2b1810',"'Fraunces',serif"],
   roupas:['assets/p/t1.webp','Roupas','#0f2a4a',"'Plus Jakarta Sans',sans-serif"],
-  inicio:['','Carlos Silva','#f4f2ee',"'Inter Tight',sans-serif"]};
+  inicio:['assets/logo-grande.webp','','#f4f2ee',"'Inter Tight',sans-serif"]};
 const cortina=document.createElement('div');
 cortina.innerHTML='<img alt=""><b></b>';
 function cena(t){
   const c=CENA[t];cortina.style.setProperty('--cor',COR[t]);cortina.style.setProperty('--ct',c[2]);cortina.style.setProperty('--cf',c[3]);
   const im=cortina.querySelector('img');if(c[0]){im.src=c[0];im.hidden=false}else im.hidden=true;
-  cortina.querySelector('b').textContent=c[1];
+  cortina.querySelector('b').textContent=c[1];cortina.dataset.t=t;
 }
 const veioDe=sessionStorage.getItem('ac-trans');sessionStorage.removeItem('ac-trans');
 cena(TEMA);
-if(veioDe){cortina.className='cortina sai';document.body.append(cortina);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>cortina.classList.add('abre-tela')));}
+if(veioDe){cortina.className='cortina sai';document.body.append(cortina);document.documentElement.classList.remove('chegando');
+  /* espera as letras e a foto do topo (no máximo 350 ms) para não trocar a fonte na frente do cliente */
+  const foto=document.querySelector('link[rel=preload][as=image]');
+  const esperas=[document.fonts?document.fonts.ready:0];
+  if(foto)esperas.push(new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=foto.href}));
+  Promise.race([Promise.all(esperas),new Promise(r=>setTimeout(r,350))]).then(()=>requestAnimationFrame(()=>cortina.classList.add('abre-tela')));}
 else{cortina.className='cortina';document.body.append(cortina);}
 addEventListener('pageshow',e=>{if(e.persisted)cortina.className='cortina'});
 document.addEventListener('click',e=>{
@@ -36,7 +40,7 @@ document.addEventListener('click',e=>{
   cena(a.dataset.ir);cortina.className='cortina';
   cortina.style.setProperty('--x',(r.left+r.width/2)+'px');
   cortina.style.setProperty('--y',(r.top+r.height/2)+'px');
-  sessionStorage.setItem('ac-trans','1');
+  sessionStorage.setItem('ac-trans',COR[a.dataset.ir]||'#000');
   requestAnimationFrame(()=>cortina.classList.add('cobre'));
   setTimeout(()=>{location.href=a.href},reduzir?120:430);
 });
