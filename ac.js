@@ -45,8 +45,8 @@ const intro=$('#intro');
 if(intro){
   if(sessionStorage.getItem('ac-intro')||reduzir||veioDe)intro.classList.add('pula');
   else{sessionStorage.setItem('ac-intro','1');document.documentElement.style.overflow='hidden';
-    const sai=()=>{intro.classList.add('vai');document.documentElement.style.overflow='';setTimeout(()=>intro.classList.add('pula'),700)};
-    const t=setTimeout(sai,2700);intro.addEventListener('click',()=>{clearTimeout(t);sai()},{once:true});}
+    const sai=()=>{intro.classList.add('vai');document.documentElement.style.overflow='';setTimeout(()=>intro.classList.add('pula'),850)};
+    const t=setTimeout(sai,2300);intro.addEventListener('click',()=>{clearTimeout(t);sai()},{once:true});}
 }
 /* pré-carrega páginas, fotos do topo e imagens da transição quando o site fica livre */
 const HEROI={esporte:['assets/ac/hero-esporte.webp'],urbano:['assets/ac/hero-urbano.webp'],diaadia:['assets/ac/hero-diaadia.webp'],couro:['assets/ac/hero-couro.webp','assets/ac/couro-linho.webp'],roupas:['assets/ac/jeans-1.webp','assets/ac/jeans-2.webp','assets/ac/jeans-3.webp']};
