@@ -44,6 +44,7 @@ img{display:block;max-width:100%}
 .numeros button{min-width:48px;height:44px;border:1.5px solid var(--linha);font-size:16px;font-weight:600;border-radius:var(--raio)}
 .numeros button.on{border-color:var(--acento);background:var(--acento);color:var(--tinta)}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+@media (min-width:821px){[data-tema=couro] .grade{grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:28px}}
 .card{position:relative;background:var(--cartao);border-radius:var(--raio);overflow:hidden;cursor:pointer;transition:transform .35s}
 .card:hover{transform:translateY(-4px)}
 .card .img{aspect-ratio:1.15;display:grid;place-items:center;padding:18px}

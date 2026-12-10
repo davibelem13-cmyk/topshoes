@@ -1,15 +1,22 @@
 // Número do WhatsApp da loja (55 + DDD + número). PROVISÓRIO.
 const WHATSAPP = "5587991704414";
-// Produtos da parede, na ordem das prateleiras. Preços provisórios.
-// Para trocar um tênis: ponha a foto recortada (fundo transparente) em assets/p/ e ajuste aqui.
+// Produtos por tipo (cat: esporte | urbano | diaadia | couro). Nomes e preços provisórios.
+// Para trocar um calçado: ponha a foto recortada (fundo transparente) em assets/p/ID.webp e ajuste aqui.
+const N = [37,38,39,40,41,42,43,44];
 const PRODUTOS = [
-  {id:"r1", nome:"New Balance 9060 Branco",          preco:399.90, cat:"urbano",    tams:[37,38,39,40,41,42,43]},
-  {id:"r2", nome:"New Balance 9060 Preto",           preco:399.90, cat:"urbano",    tams:[37,38,39,40,41,42,43]},
-  {id:"r3", nome:"New Balance 9060 Castor",          preco:399.90, cat:"urbano",    tams:[37,38,39,40,41,42,43]},
-  {id:"r4", nome:"Nike Running Branco e Vinho",      preco:349.90, cat:"esporte",   tams:[37,38,39,40,41,42,43,44]},
-  {id:"r5", nome:"Prada Cloudbust Preto",            preco:499.90, cat:"urbano",    tams:[38,39,40,41,42,43,44]},
-  {id:"r6", nome:"New Balance 530 Branco e Prata",   preco:349.90, cat:"esporte",   tams:[37,38,39,40,41,42,43]},
-  {id:"r7", nome:"Tommy Hilfiger Couro Preto",       preco:329.90, cat:"urbano",    tams:[38,39,40,41,42,43]},
-  {id:"r8", nome:"Nike Air Max Plus Preto e Vermelho",preco:449.90,cat:"esporte",   tams:[37,38,39,40,41,42,43,44]},
-  {id:"r9", nome:"New Balance 1000 Prata",           preco:429.90, cat:"esporte",   tams:[37,38,39,40,41,42,43]},
+  {id:"e1", nome:"Tênis Corrida Branco",  preco:199.90, cat:"esporte", tams:N},
+  {id:"e2", nome:"Tênis Treino Laranja",  preco:219.90, cat:"esporte", tams:N},
+  {id:"e3", nome:"Tênis Corrida Preto",   preco:199.90, cat:"esporte", tams:N},
+  {id:"e4", nome:"Tênis Casual Azul",     preco:179.90, cat:"esporte", tams:N},
+  {id:"u1", nome:"Tênis Listras",         preco:199.90, cat:"urbano",  tams:N},
+  {id:"u2", nome:"Tênis Esportivo Preto", preco:229.90, cat:"urbano",  tams:N},
+  {id:"u3", nome:"Tênis Casual Caramelo", preco:219.90, cat:"urbano",  tams:N},
+  {id:"u4", nome:"Tênis Urbano Gelo",     preco:249.90, cat:"urbano",  tams:N},
+  {id:"d1", nome:"Tênis Casual Branco",   preco:199.90, cat:"diaadia", tams:N},
+  {id:"d2", nome:"Chinelo Conforto",      preco:79.90,  cat:"diaadia", tams:N},
+  {id:"d3", nome:"Sapato Casual Marrom",  preco:249.90, cat:"diaadia", tams:N},
+  {id:"d4", nome:"Tênis Slip On Linho",   preco:169.90, cat:"diaadia", tams:N},
+  {id:"c1", nome:"Mocassim de Couro",     preco:199.90, cat:"couro",   tams:N},
+  {id:"c2", nome:"Tênis de Couro Off-White", preco:279.90, cat:"couro", tams:N},
+  {id:"c3", nome:"Bota Chukka Camurça",   preco:349.90, cat:"couro",   tams:N},
 ];

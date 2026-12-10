@@ -9,10 +9,10 @@ const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* transição: a cor e a foto do destino cobrem a tela a partir do toque, troca a página e abre */
 const CENA={
-  esporte:['assets/p/r8.webp','Esporte','#0e0e0f',"'Barlow Condensed',sans-serif"],
-  urbano:['assets/p/r2.webp','Urbano','#fff',"'Anton',sans-serif"],
-  diaadia:['assets/ac/chinelo.webp','Dia a dia','#fff',"'Outfit',sans-serif"],
-  couro:['assets/ac/mocassim.webp','Couro','#2b1810',"'Fraunces',serif"],
+  esporte:['assets/p/e2.webp','Esporte','#0e0e0f',"'Barlow Condensed',sans-serif"],
+  urbano:['assets/p/u1.webp','Urbano','#fff',"'Anton',sans-serif"],
+  diaadia:['assets/p/d2.webp','Dia a dia','#fff',"'Outfit',sans-serif"],
+  couro:['assets/p/c1.webp','Couro','#2b1810',"'Fraunces',serif"],
   inicio:['','Antônio Carlos','#f4f2ee',"'Inter Tight',sans-serif"]};
 const cortina=document.createElement('div');
 cortina.innerHTML='<img alt=""><b></b>';
@@ -113,7 +113,7 @@ salvar();montar();
 const dest=$('#destaques');
 if(dest){
   const TAG={esporte:['Esporte','#d4ff1e','#0e0e0f'],urbano:['Urbano','#1230e6','#fff'],diaadia:['Dia a dia','#f2b51d','#0f3b34'],couro:['Couro','#2b1810','#f5ede1']};
-  dest.innerHTML=PRODUTOS.slice(0,8).map(p=>{const t=TAG[p.cat];return `<a class="card" data-ir="${p.cat}" href="${PAG[p.cat]}?p=${p.id}"><span class="tag" style="--tc:${t[1]};--tt:${t[2]}">${t[0]}</span><div class="img"><img src="assets/p/${p.id}.webp" alt="${p.nome}" loading="lazy"></div><div class="info"><h3>${p.nome}</h3><strong>${real(p.preco)}</strong></div></a>`}).join('');
+  dest.innerHTML=['esporte','urbano','diaadia','couro'].flatMap(c=>PRODUTOS.filter(p=>p.cat==c).slice(0,2)).map(p=>{const t=TAG[p.cat];return `<a class="card" data-ir="${p.cat}" href="${PAG[p.cat]}?p=${p.id}"><span class="tag" style="--tc:${t[1]};--tt:${t[2]}">${t[0]}</span><div class="img"><img src="assets/p/${p.id}.webp" alt="${p.nome}" loading="lazy"></div><div class="info"><h3>${p.nome}</h3><strong>${real(p.preco)}</strong></div></a>`}).join('');
 }
 const pIni=new URLSearchParams(location.search).get('p');
 if(pIni&&TEMA!=='inicio')setTimeout(()=>abrir(pIni),500);
