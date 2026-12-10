@@ -113,6 +113,38 @@ if($('#ficha')){
   $('#comprar').addEventListener('click',e=>{if(!tam){e.preventDefault();$('#fTam').textContent=(TEMA==='roupas'?'escolha o seu tamanho':'escolha o seu número');$('#tams').animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:250})}});
 }
 salvar();montar();
+
+/* sacola (carrinho) */
+let sacola=JSON.parse(localStorage.getItem('ac-sacola')||'[]').filter(i=>PRODUTOS.some(p=>p.id===i.id));
+function guardar(){localStorage.setItem('ac-sacola',JSON.stringify(sacola));const n=$('#nSacola');if(n)n.textContent=sacola.reduce((a,i)=>a+i.q,0);desenhar()}
+function desenhar(){
+  const box=$('#scItens');if(!box)return;let tot=0;
+  box.innerHTML=sacola.map((i,k)=>{const p=PRODUTOS.find(x=>x.id===i.id);tot+=p.preco*i.q;
+    return `<div class="sc-item"><div class="im"><img src="assets/p/${p.id}.webp" alt=""></div><div><b>${p.nome}</b><small>Tamanho ${i.tam} · ${real(p.preco)}</small><div class="sc-qtd"><button data-k="${k}" data-d="-1" aria-label="Menos">−</button><span>${i.q}</span><button data-k="${k}" data-d="1" aria-label="Mais">+</button></div></div><button class="tirar" data-tirar="${k}">Remover</button></div>`}).join('')||'<p class="sc-vazia">Sua sacola está vazia.<br>Escolha um produto e toque em "Adicionar à sacola".</p>';
+  $('#scTotal').textContent=real(tot);
+  const f=$('#finalizar');f.setAttribute('aria-disabled',sacola.length?'false':'true');
+  const linhas=sacola.map((i,k)=>{const p=PRODUTOS.find(x=>x.id===i.id);return `${k+1}. *${p.nome}*\nFoto: ${SITE}/foto/${p.id}\nTamanho: ${i.tam} · Qtd: ${i.q} · ${real(p.preco*i.q)}`}).join('\n\n');
+  f.href=wa(`Olá! Quero fazer este pedido:\n\n${linhas}\n\n*Total: ${real(tot)}*\n\nAinda tem?`);
+}
+function abrirSacola(){fechar();$('#sacola').classList.add('on');$('#fundoSacola').hidden=false}
+function fecharSacola(){$('#sacola').classList.remove('on');$('#fundoSacola').hidden=true}
+if($('#sacola')){
+  $('#abrirSacola').addEventListener('click',abrirSacola);$('#fecharSacola').addEventListener('click',fecharSacola);$('#fundoSacola').addEventListener('click',fecharSacola);
+  addEventListener('keydown',e=>{if(e.key==='Escape')fecharSacola()});
+  $('#scItens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.tirar!=null)sacola.splice(+b.dataset.tirar,1);
+    else{const i=sacola[+b.dataset.k];i.q=Math.max(1,i.q+(+b.dataset.d))}
+    guardar()});
+  $('#finalizar').addEventListener('click',()=>{setTimeout(()=>{sacola=[];guardar();fecharSacola()},400)});
+}
+const add=$('#addSacola');
+if(add)add.addEventListener('click',()=>{
+  if(!tam){$('#fTam').textContent=(TEMA==='roupas'?'escolha o seu tamanho':'escolha o seu número');$('#tams').animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:250});return}
+  const j=sacola.find(i=>i.id===atual.id&&i.tam===tam);if(j)j.q++;else sacola.push({id:atual.id,tam,q:1});
+  guardar();const n=$('#nSacola');n.classList.remove('pulo');void n.offsetWidth;n.classList.add('pulo');
+  add.textContent='Adicionado ✓';setTimeout(()=>{add.textContent='Adicionar à sacola';abrirSacola()},600);
+});
+guardar();
 /* início: mais procurados levam à página do tipo, já com a ficha aberta */
 const dest=$('#destaques');
 if(dest){
