@@ -3,7 +3,7 @@ const real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const SITE='https://topshoes-omega.vercel.app';
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const TEMA=document.body.dataset.tema;
-const COR={esporte:'#d4ff1e',urbano:'#1230e6',diaadia:'#2d8fe0',couro:'#f5ede1',roupas:'#7fb2dc',inicio:'#070707'};
+const COR={esporte:'#d4ff1e',urbano:'#1230e6',diaadia:'#2d8fe0',couro:'#f5ede1',roupas:'#7fb2dc',inicio:'#0f0f10'};
 const PAG={esporte:'esporte',urbano:'urbano',diaadia:'dia-a-dia',couro:'couro',roupas:'roupas'};
 const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -14,7 +14,7 @@ const CENA={
   diaadia:['assets/p/d2.webp','Dia a dia','#fff',"'Outfit',sans-serif"],
   couro:['assets/p/c1.webp','Couro','#2b1810',"'Fraunces',serif"],
   roupas:['assets/p/t1.webp','Roupas','#0f2a4a',"'Plus Jakarta Sans',sans-serif"],
-  inicio:['assets/logo-grande.webp','','#f4f2ee',"'Inter Tight',sans-serif"]};
+  inicio:['','Antônio Carlos','#f4f2ee',"'Inter Tight',sans-serif"]};
 const cortina=document.createElement('div');
 cortina.innerHTML='<img alt=""><b></b>';
 function cena(t){
@@ -64,7 +64,7 @@ document.addEventListener('pointerover',e=>{
   if(a&&!a.dataset.pre){a.dataset.pre='1';const l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.append(l)}
 });
 
-const zap=$('#flutua');if(zap)zap.href=wa('Olá! Vim pelo site da Carlos Silva Variedades.');
+const zap=$('#flutua');if(zap)zap.href=wa('Olá! Vim pelo site da Antônio Carlos Variedades.');
 
 /* início: ?p=ID (link do WhatsApp) leva à página do tipo */
 if(TEMA==='inicio'){
