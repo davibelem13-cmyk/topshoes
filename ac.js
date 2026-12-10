@@ -14,7 +14,7 @@ const CENA={
   diaadia:['assets/p/d2.webp','Dia a dia','#fff',"'Outfit',sans-serif"],
   couro:['assets/p/c1.webp','Couro','#2b1810',"'Fraunces',serif"],
   roupas:['assets/p/t1.webp','Roupas','#0f2a4a',"'Plus Jakarta Sans',sans-serif"],
-  inicio:['','Antônio Carlos','#f4f2ee',"'Inter Tight',sans-serif"]};
+  inicio:['','Carlos Silva','#f4f2ee',"'Inter Tight',sans-serif"]};
 const cortina=document.createElement('div');
 cortina.innerHTML='<img alt=""><b></b>';
 function cena(t){
@@ -54,7 +54,7 @@ document.addEventListener('pointerover',e=>{
   if(a&&!a.dataset.pre){a.dataset.pre='1';const l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.append(l)}
 });
 
-const zap=$('#flutua');if(zap)zap.href=wa('Olá! Vim pelo site da Antônio Carlos Variedades.');
+const zap=$('#flutua');if(zap)zap.href=wa('Olá! Vim pelo site da Carlos Silva Variedades.');
 
 /* início: ?p=ID (link do WhatsApp) leva à página do tipo */
 if(TEMA==='inicio'){

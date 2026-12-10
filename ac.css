@@ -1,4 +1,4 @@
-/* Antônio Carlos Variedades — base comum + 4 temas (data-tema no <body>) */
+/* Carlos Silva Variedades — base comum + 4 temas (data-tema no <body>) */
 :root{--fundo:#0e0e0f;--texto:#f4f4f2;--suave:#9a9a96;--acento:#d4ff1e;--tinta:#0e0e0f;--cartao:#18181a;--linha:rgba(255,255,255,.12);--titulo:'Inter Tight',sans-serif;--corpo:'Inter Tight',system-ui,sans-serif;--raio:10px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -242,3 +242,8 @@ button.fav-topo{color:inherit}.fav-topo+.fav-topo{margin-left:14px}
 .sc-fim .comprar[aria-disabled=true]{opacity:.45;pointer-events:none}
 .pulo{animation:pulo .5s}@keyframes pulo{40%{transform:scale(1.35)}}
 @media (max-width:820px){.topo{gap:10px;padding-inline:12px}.tipos{gap:0}.tipos a{padding:7px}.tipos a svg{width:19px;height:19px}a.fav-topo{display:none}.fav-topo+.fav-topo{margin-left:4px}.nome b{font-size:14px}}
+
+.marca .logo{height:78px;width:auto;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.topo{padding-block:4px}
+.intro-logo .logo-g{width:min(78vw,440px);height:auto;display:block}
+@media (max-width:820px){.marca .logo{height:60px}}
