@@ -11,7 +11,7 @@ img{display:block;max-width:100%}
 [data-tema=esporte]{--fundo:#0e0e0f;--texto:#f4f4f2;--suave:#a3a39e;--acento:#d4ff1e;--tinta:#0e0e0f;--cartao:#19191b;--linha:rgba(255,255,255,.12);--titulo:'Barlow Condensed',sans-serif}
 [data-tema=urbano]{--fundo:#ffffff;--texto:#0b0b0d;--suave:#5c5c66;--acento:#1230e6;--tinta:#fff;--cartao:#eeeef0;--linha:rgba(0,0,0,.14);--titulo:'Anton',sans-serif;--raio:0}
 [data-tema=diaadia]{--fundo:#fffdf6;--texto:#0f3b34;--suave:#4f6b66;--acento:#f2b51d;--tinta:#0f3b34;--cartao:#fff;--linha:rgba(15,59,52,.14);--titulo:'Outfit',sans-serif;--raio:14px}
-[data-tema=roupas]{--fundo:#f3efe8;--texto:#1f1a17;--suave:#6b605a;--acento:#b5532f;--tinta:#fff;--cartao:#ebe5da;--linha:rgba(31,26,23,.16);--titulo:'Space Grotesk',sans-serif;--raio:6px}
+[data-tema=roupas]{--fundo:#fff;--texto:#0f2a4a;--suave:#4d5f75;--acento:#0f2a4a;--tinta:#fff;--cartao:#eef2f6;--linha:rgba(15,42,74,.15);--titulo:'Plus Jakarta Sans',sans-serif;--raio:4px}
 [data-tema=couro]{--fundo:#f5ede1;--texto:#2b1810;--suave:#6e5647;--acento:#2b1810;--tinta:#f5ede1;--cartao:#efe4d4;--linha:rgba(43,24,16,.2);--titulo:'Fraunces',Georgia,serif;--raio:0}
 [data-tema=inicio]{--fundo:#0c0b0a;--texto:#f3efe8;--suave:#a39c92;--acento:#e0a56b;--tinta:#140e08;--titulo:'Fraunces',Georgia,serif}
 
@@ -62,11 +62,26 @@ img{display:block;max-width:100%}
 .vazio{color:var(--suave);padding:30px 0}
 
 /* temas: detalhes */
-[data-tema=roupas] .heroi h1{font-weight:700;letter-spacing:-.03em}[data-tema=roupas] .heroi h1 em{font-style:normal;color:var(--acento)}
-[data-tema=roupas] .heroi .foto{left:42%;background-position:left center}
-.numeros[hidden]{display:none}
-[data-tema=roupas] .secao h2{font-weight:700;letter-spacing:-.02em}
-[data-tema=roupas] .numeros button{min-width:54px}
+[data-tema=roupas] .secao h2,[data-tema=roupas] h1{font-weight:800;letter-spacing:-.03em}
+.guia{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:min(72vh,640px);background:#7fb2dc}
+.gp{background:center top/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5%;animation:sobe .9s cubic-bezier(.2,.8,.2,1) both}
+.gp:nth-child(2){animation-delay:.08s}.gp:nth-child(3){animation-delay:.16s}
+.gp span{color:#fff;font:800 clamp(20px,2.6vw,34px) 'Plus Jakarta Sans',sans-serif;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.guia-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:0 16px;background:radial-gradient(ellipse 46% 30% at 50% 50%,rgba(15,42,74,.35),transparent 75%)}
+.guia-txt h1{color:#fff;font-size:clamp(46px,7.5vw,104px);line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.guia-txt .cta{background:transparent;border:2px solid #fff;color:#fff;backdrop-filter:blur(2px)}
+[data-tema=roupas] .numeros{justify-content:center}[data-tema=roupas] .numeros button{border:0}
+.card .img:has(img[src^="assets/p/j"]){padding:0;aspect-ratio:.95;display:block;overflow:hidden}
+.card img[src^="assets/p/j"]{display:block;width:100%;height:100%;max-height:none;object-fit:cover;filter:none}
+.card:hover img[src^="assets/p/j"]{transform:scale(1.04)}
+.combine{display:grid;grid-template-columns:1fr 1fr;background:#a9cdea;margin-top:20px}
+.cb-foto{background:url(assets/ac/roupas-combine.webp) center top/cover;min-height:380px}
+.cb-txt{padding:40px clamp(20px,4vw,56px);border-left:2px solid rgba(15,42,74,.5);margin:28px 0}
+.cb-txt h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:20px}
+#combina{grid-template-columns:repeat(2,minmax(0,220px))}
+#combina .card{background:rgba(255,255,255,.55)}
+@media (max-width:820px){.guia{height:62vh}.combine{grid-template-columns:1fr}.cb-foto{min-height:260px}.cb-txt{border-left:0;margin:0}#combina{grid-template-columns:1fr 1fr}}
+
 [data-tema=esporte] .heroi h1,[data-tema=esporte] .secao h2{font-style:italic;font-weight:800;text-transform:uppercase}
 [data-tema=esporte] .heroi h1 em{font-style:italic;color:var(--acento)}
 [data-tema=esporte] .cta{transform:skewX(-10deg);border-radius:4px}[data-tema=esporte] .cta>*{transform:skewX(10deg)}
@@ -123,8 +138,8 @@ img{display:block;max-width:100%}
 .v-urbano{--c:#1230e6;--t:#fff;--a:#fff;--ta:#1230e6;--sombra:rgba(18,48,230,.95);--f:'Anton',sans-serif;--r:0}
 .v-diaadia{--c:#2d8fe0;--t:#fff;--a:#f2b51d;--ta:#0f3b34;--sombra:rgba(15,59,52,.85);--f:'Outfit',sans-serif;--r:12px}
 .v-diaadia h2{font-weight:800}
-.v-roupas{--c:#b5532f;--t:#fff;--a:#f3efe8;--ta:#1f1a17;--sombra:rgba(110,42,18,.92);--f:'Space Grotesk',sans-serif;--r:6px}
-.v-roupas h2{font-weight:700;letter-spacing:-.03em}
+.v-roupas{--c:#7fb2dc;--t:#fff;--a:#fff;--ta:#0f2a4a;--sombra:rgba(15,42,74,.9);--f:'Plus Jakarta Sans',sans-serif;--r:4px}
+.v-roupas h2{font-weight:800;letter-spacing:-.03em}
 .v-couro{--c:#f5ede1;--t:#2b1810;--a:#2b1810;--ta:#f5ede1;--sombra:rgba(245,237,225,.97);--f:'Fraunces',serif;--r:0}
 .v-couro h2{font-style:italic;font-weight:400}
 .faixa{display:flex;justify-content:center;gap:clamp(16px,4vw,60px);flex-wrap:wrap;padding:18px 16px;background:#111;color:#f4f2ee;font-size:14px;font-weight:600}
@@ -137,7 +152,7 @@ img{display:block;max-width:100%}
 .intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;align-content:center;gap:18px;background:#0f0f10;color:#f4f2ee;transition:transform .8s cubic-bezier(.7,0,.2,1)}
 .intro-faixas{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr)}
 .intro-faixas i{transform:scaleY(0);transform-origin:bottom;animation:faixa 1.5s cubic-bezier(.7,0,.2,1) both}
-.intro-faixas i:nth-child(1){background:#d4ff1e;animation-delay:.55s}.intro-faixas i:nth-child(2){background:#1230e6;animation-delay:.65s}.intro-faixas i:nth-child(3){background:#f2b51d;animation-delay:.75s}.intro-faixas i:nth-child(4){background:#8a4b2a;animation-delay:.85s}.intro-faixas i:nth-child(5){background:#b5532f;animation-delay:.95s}
+.intro-faixas i:nth-child(1){background:#d4ff1e;animation-delay:.55s}.intro-faixas i:nth-child(2){background:#1230e6;animation-delay:.65s}.intro-faixas i:nth-child(3){background:#f2b51d;animation-delay:.75s}.intro-faixas i:nth-child(4){background:#8a4b2a;animation-delay:.85s}.intro-faixas i:nth-child(5){background:#7fb2dc;animation-delay:.95s}
 @keyframes faixa{0%{transform:scaleY(0);transform-origin:bottom}45%{transform:scaleY(1);transform-origin:bottom}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
 .intro-logo{position:relative;z-index:2;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45));--fundo:#0f0f10;--suave:#a9a6a0;--texto:#f4f2ee;animation:logo .9s cubic-bezier(.2,.8,.2,1) both}
 .intro-logo .marca,.intro-logo{display:flex;align-items:center;gap:16px}
@@ -205,4 +220,3 @@ footer{padding:28px clamp(16px,4vw,48px) 90px;border-top:1px solid var(--linha);
   .ficha-foto{min-height:180px}
 }
 
-@media (max-width:820px){[data-tema=roupas] .heroi .foto{left:auto;background-position:center}}
